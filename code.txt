@@ -1,0 +1,95 @@
+# Create S3 bucket to store raw webhook payloads from Close CRM.
+aws s3 mb s3://lead-ingest-raw-dshao --region us-east-1
+
+# create lambda function
+aws lambda create-function \
+  --function-name closeWebhookReceiver \
+  --runtime python3.12 \
+  --role arn:aws:iam::128331472188:role/wistia_ingest_lambda_role \
+  --handler lambda_function.lambda_handler \
+  --zip-file fileb://function.zip \
+  --environment Variables={BUCKET=lead-ingest-raw-dshao} \
+  --region us-east-1
+
+# testing the HTTPS API created in API Gateway
+curl -X POST https://1ozddm8fii.execute-api.us-east-1.amazonaws.com/prod/ \
+  -H "Content-Type: application/json" \
+  -d '{"lead_id":"TEST001","name":"Alice Example","email":"alice@example.com"}'
+
+# viewing the test file
+aws s3 cp s3://lead-ingest-raw-dshao/close_leads/20251014T224250.json -
+
+# simulate CRM POST
+curl -X POST https://1ozddm8fii.execute-api.us-east-1.amazonaws.com/ \
+  -H "Content-Type: application/json" \
+  -H "close-sig-timestamp: 1739553541" \
+  -H "close-sig-hash: deadbeef12345" \
+  -d '{"id":"lead_123","object_type":"lead","action":"created","data":{"name":"Test Lead"}}'
+
+# viewing the CRM POST
+aws s3 cp s3://lead-ingest-raw-dshao/close_leads/20251015T144747.json -
+
+# list the files Azmat sent
+aws s3 ls s3://lead-ingest-raw-dshao/close_leads/ --recursive | grep 20251015T15
+
+# looping through listing them
+for key in $(aws s3 ls s3://lead-ingest-raw-dshao/close_leads/ \
+  --recursive | awk '{print $4}' | grep 20251015T15); do
+    echo "📄 Processing $key ..."
+    aws s3 cp s3://lead-ingest-raw-dshao/$key - | jq .
+done
+
+# testing processed
+curl -X POST https://1ozddm8fii.execute-api.us-east-1.amazonaws.com/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "subscription_id": "whsub_test",
+    "event": {
+      "id": "ev_001",
+      "object_type": "lead",
+      "action": "created",
+      "data": {
+        "id": "lead_12345ABC",
+        "display_name": "Jane Doe",
+        "status_label": "Potential"
+      }
+    }
+  }'
+
+# test sqs delay with real lead_id
+aws sqs send-message \
+  --queue-url https://sqs.us-east-1.amazonaws.com/128331472188/closecrm-lead-delay-queue \
+  --message-body '{"lead_id":"lead_eUF0TSPlhTCkM1FWqGHHg7ZedZ0ISYSY4ls6VajSViN"}'
+
+# subscribe sqs queue to sns topic
+aws sns subscribe \
+  --topic-arn arn:aws:sns:us-east-1:128331472188:lead-ingest-events \
+  --protocol sqs \
+  --notification-endpoint arn:aws:sqs:us-east-1:128331472188:closecrm-lead-delay-queue
+
+# confirm subscription
+aws sns list-subscriptions-by-topic \
+  --topic-arn arn:aws:sns:us-east-1:128331472188:lead-ingest-events
+
+# confirm dead letter queue
+aws sqs get-queue-attributes \
+  --queue-url https://sqs.us-east-1.amazonaws.com/128331472188/closecrm-lead-dlq \
+  --attribute-names QueueArn
+
+# attach dead letter queue to sqs queue
+aws sqs set-queue-attributes \
+  --queue-url https://sqs.us-east-1.amazonaws.com/128331472188/closecrm-lead-delay-queue \
+  --attributes '{"RedrivePolicy":"{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:128331472188:closecrm-lead-dlq\",\"maxReceiveCount\":\"3\"}"}'
+
+# show most recently modified s3 objects
+aws s3api list-objects-v2 \
+  --bucket lead-ingest-raw-dshao \
+  --prefix close_leads \
+  --query "reverse(sort_by(Contents, &LastModified))[:10]" \
+  --output json > data/s3_list.json
+
+# test slackbot
+aws lambda invoke \
+  --function-name slack_close_crm \
+  --payload file://test-event.json \
+  response2.json

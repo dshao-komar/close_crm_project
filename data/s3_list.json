@@ -1,0 +1,112 @@
+[
+    {
+        "Key": "close_leads/20251016T080934.json",
+        "LastModified": "2025-10-16T08:09:35+00:00",
+        "ETag": "\"2b82365c409c5a186b68490353d023e5\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 1981,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080924.json",
+        "LastModified": "2025-10-16T08:09:25+00:00",
+        "ETag": "\"6485d0b7b4133b08104b4ae3434c6895\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2027,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080923.json",
+        "LastModified": "2025-10-16T08:09:24+00:00",
+        "ETag": "\"3b681fa781855469b37f6a1534d1aaa4\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2124,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080922.json",
+        "LastModified": "2025-10-16T08:09:23+00:00",
+        "ETag": "\"da30a46bed5d85e0b2ddd2dff500e658\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2121,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080911.json",
+        "LastModified": "2025-10-16T08:09:12+00:00",
+        "ETag": "\"5b34c5d8b316abbc05f80ee0af79c77c\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2119,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080907.json",
+        "LastModified": "2025-10-16T08:09:08+00:00",
+        "ETag": "\"cb9c3262293c127148dd308d42bfd319\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2115,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080903.json",
+        "LastModified": "2025-10-16T08:09:04+00:00",
+        "ETag": "\"5a68b3453c3ddbbb62c81bce3ef67b51\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 1672,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080900.json",
+        "LastModified": "2025-10-16T08:09:01+00:00",
+        "ETag": "\"823df014faccc0551b0a587a4d1b6de7\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 1994,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080851.json",
+        "LastModified": "2025-10-16T08:08:52+00:00",
+        "ETag": "\"5462ca73e48250de55db1615181fc0a1\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2140,
+        "StorageClass": "STANDARD"
+    },
+    {
+        "Key": "close_leads/20251016T080836.json",
+        "LastModified": "2025-10-16T08:08:37+00:00",
+        "ETag": "\"99914b932bd37a50b983c5e7c90ae93b\"",
+        "ChecksumAlgorithm": [
+            "CRC32"
+        ],
+        "ChecksumType": "FULL_OBJECT",
+        "Size": 2,
+        "StorageClass": "STANDARD"
+    }
+]

@@ -1,0 +1,12 @@
+{
+  "Records": [
+    {
+      "s3": {
+        "bucket": { "name": "close-crm-lead-owner-dshao" },
+        "object": {
+          "key": "closecrm/enriched/lead_g3kdhJGeLsZmnTQQWmxPYCIbNUFzVhG3BdkyPpgz9C2.json"
+        }
+      }
+    }
+  ]
+}
